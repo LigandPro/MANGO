@@ -1,0 +1,45 @@
+experiment:
+  base_config: examples/rl/basic.yaml
+  base_overrides:
+    - training.save_checkpoint=false
+    - training.save_final_checkpoint=false
+objective:
+  aggregation: single
+  seed_aggregation: median
+  metrics:
+    - name: train/mean_score
+      direction: maximize
+      value_mode: auc
+      weight: 1.0
+search:
+  study_name: quickstart
+  n_trials: 2
+  seed: 42
+  sampler:
+    name: tpe
+  pruner:
+    name: none
+execution:
+  python_module: mango.rl_cli
+  parallel_trials: 1
+  parallel_seeds: 1
+  seeds: [21]
+  fail_on_missing_metric: true
+  if_exists: resume
+artifacts:
+  output_root: outputs/hpo
+  save_trials_csv: true
+  save_best_params_yaml: true
+  save_study_summary_json: true
+parameters:
+  - name: rl.sigma
+    target: rl
+    type: float
+    low: 30.0
+    high: 100.0
+  - name: rl.learning_rate
+    target: rl
+    type: float
+    low: 0.0001
+    high: 0.001
+    log: true

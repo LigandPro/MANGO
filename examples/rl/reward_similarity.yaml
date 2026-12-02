@@ -1,0 +1,10 @@
+invalid_penalty: -1.0
+aggregation: arithmetic
+metrics:
+  - category: similarity
+    name: tanimoto_similarity
+    weight: 1.0
+    kwargs:
+      target_smiles: "Cc1ccccc1"
+      radius: 2
+      nBits: 2048

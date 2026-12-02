@@ -1,0 +1,72 @@
+data:
+  batch_size: 128
+  max_length: 256
+  modifiers:
+  - prob: 0.75
+    type: random_smiles
+  num_workers: 4
+  prefetch_factor: 4
+  pretokenized_k_enumerations: 1
+  pretokenized_path: null
+  representation: smiles
+  shuffle_chunk_size: 10000
+  source_format: smiles
+  tokenization: atomwise
+  tokenizer_path: path/to/artifacts/tokenizers/atomwise_tokenizer
+  train_data: path/to/data/cumar_zinc/2m/train.smi
+  val_data: path/to/data/cumar_zinc/2m/valid_random.smi
+model:
+  compile: false
+  compile_mode: default
+  gradient_checkpointing: false
+  head_dim: 128
+  model_dim: 768
+  num_heads: 6
+  use_fp8: false
+  vocab_size: 114
+optimizer:
+  adam_embedding_lr_multiplier: 75.0
+  adam_eps: 1.0e-08
+  adam_lm_head_lr_multiplier: 1.0
+  adam_scalar_lr_multiplier: 5.0
+  adam_weight_decay: 0.0
+  betas:
+  - 0.65
+  - 0.95
+  learning_rate: 0.004
+  muon_learning_rate: 0.015
+  muon_weight_decay: 0.0
+scheduler:
+  cooldown_frac: 0.3
+  max_steps: 36000
+  momentum_max: 0.95
+  momentum_min: 0.85
+  muon_cooldown_frac: null
+  muon_cooldown_steps: 900
+  muon_warmup_frac: null
+  muon_warmup_steps: 1800
+  post_cooldown_frac: null
+  post_cooldown_steps: 0
+seed: 42
+training:
+  accelerator: gpu
+  allow_partial_weights: false
+  ddp_timeout_minutes: 120
+  devices: 3
+  early_stopping: true
+  early_stopping_patience: 20
+  experiment_name: cumar-zinc-2m-seed-42
+  global_batch_size: 384
+  gradient_clip_val: 1.0
+  legacy_optimizer_update_step: null
+  log_every_n_steps: 50
+  num_epochs: 10
+  num_nodes: 1
+  output_dir: artifacts/paper_runs/cumar
+  precision: bf16-mixed
+  resolved_accumulate_grad_batches: 1
+  resume_ckpt: null
+  save_checkpoint: true
+  strategy: ddp
+  val_check_interval: 1000
+  weights_only_resume: false

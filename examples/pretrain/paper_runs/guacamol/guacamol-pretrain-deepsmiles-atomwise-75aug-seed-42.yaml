@@ -1,0 +1,72 @@
+model:
+  vocab_size: 133
+  num_heads: 6
+  head_dim: 128
+  model_dim: 768
+  use_fp8: false
+  compile: false
+  compile_mode: default
+  gradient_checkpointing: false
+optimizer:
+  learning_rate: 0.008
+  muon_learning_rate: 0.03
+  adam_lm_head_lr_multiplier: 1.0
+  adam_scalar_lr_multiplier: 5.0
+  adam_embedding_lr_multiplier: 75.0
+  adam_weight_decay: 0.0
+  muon_weight_decay: 0.0
+  betas:
+  - 0.65
+  - 0.95
+  adam_eps: 1.0e-08
+scheduler:
+  max_steps: 89514
+  cooldown_frac: 0.3
+  post_cooldown_steps: 9946
+  muon_warmup_steps: 4476
+  muon_cooldown_steps: 2238
+  post_cooldown_frac: null
+  muon_warmup_frac: null
+  muon_cooldown_frac: null
+  momentum_min: 0.85
+  momentum_max: 0.95
+data:
+  train_data: path/to/data/guacamol/train.smi
+  val_data: path/to/data/guacamol/validation.smi
+  tokenizer_path: path/to/artifacts/tokenizers/deepsmiles_atomwise
+  representation: deepsmiles
+  tokenization: atomwise
+  source_format: smiles
+  modifiers:
+  - type: random_deepsmiles
+    prob: 0.75
+  max_length: 200
+  batch_size: 128
+  num_workers: 4
+  shuffle_chunk_size: -1
+  prefetch_factor: 4
+  pretokenized_path: null
+  pretokenized_k_enumerations: 1
+training:
+  output_dir: artifacts/paper_runs/guacamol
+  experiment_name: guacamol-pretrain-deepsmiles-atomwise-75aug-seed-42
+  num_epochs: 10
+  global_batch_size: null
+  num_nodes: 1
+  accelerator: gpu
+  devices: 1
+  strategy: auto
+  ddp_timeout_minutes: 120
+  precision: bf16-mixed
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  val_check_interval: 2000
+  save_checkpoint: true
+  resume_ckpt: null
+  legacy_optimizer_update_step: null
+  weights_only_resume: false
+  allow_partial_weights: false
+  resolved_accumulate_grad_batches: 1
+  early_stopping: false
+  early_stopping_patience: 5
+seed: 42

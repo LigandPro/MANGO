@@ -1,0 +1,77 @@
+# Staged adaptive scaffold-decoration reward for Odevixibat.
+
+invalid_penalty: -1.0
+aggregation: arithmetic
+
+metrics:
+  - category: similarity
+    name: staged_adaptive_similarity
+    weight: 1.0
+    mode: max
+    modifier: null
+    kwargs:
+      target_smiles: "CCCCC1(CCCC)CN(c2ccccc2)c2cc(SC)c(OCC(=O)NC(C(=O)NC(CC)C(=O)O)c3ccc(O)cc3)cc2S(=O)(=O)N1"
+      tau_low: 0.3
+      tau_high: 0.7
+      gate_scale: 0.12
+      w_stage2_tanimoto: 0.5
+      w_stage2_scaffold: 0.5
+      w_stage3_tanimoto: 0.1
+      w_stage3_scaffold: 0.45
+      w_stage3_sub_dissim: 0.45
+      radius: 2
+      nBits: 2048
+      use_generic_scaffold_query: false
+      clip_output: true
+      n_jobs: -1
+
+  - category: similarity
+    name: stage3_scaffold_decoration_meta
+    weight: 0.0
+    mode: max
+    modifier: null
+    kwargs:
+      target_smiles: "CCCCC1(CCCC)CN(c2ccccc2)c2cc(SC)c(OCC(=O)NC(C(=O)NC(CC)C(=O)O)c3ccc(O)cc3)cc2S(=O)(=O)N1"
+      tau_low: 0.3
+      tau_high: 0.7
+      gate_scale: 0.12
+      w_scaffold: 0.5
+      w_sub_dissim: 0.5
+      radius: 2
+      nBits: 2048
+      use_generic_scaffold_query: false
+      clip_output: true
+      n_jobs: -1
+
+  - category: similarity
+    name: tanimoto_similarity
+    weight: 0.0
+    mode: max
+    modifier: null
+    kwargs:
+      target_smiles: "CCCCC1(CCCC)CN(c2ccccc2)c2cc(SC)c(OCC(=O)NC(C(=O)NC(CC)C(=O)O)c3ccc(O)cc3)cc2S(=O)(=O)N1"
+      radius: 2
+      nBits: 2048
+
+  - category: similarity
+    name: scaffold_similarity
+    weight: 0.0
+    mode: max
+    modifier: null
+    kwargs:
+      target_smiles: "CCCCC1(CCCC)CN(c2ccccc2)c2cc(SC)c(OCC(=O)NC(C(=O)NC(CC)C(=O)O)c3ccc(O)cc3)cc2S(=O)(=O)N1"
+      radius: 2
+      nBits: 2048
+      n_jobs: -1
+
+  - category: similarity
+    name: scaffold_decoration_gap_legacy
+    weight: 0.0
+    mode: max
+    modifier: null
+    kwargs:
+      target_smiles: "CCCCC1(CCCC)CN(c2ccccc2)c2cc(SC)c(OCC(=O)NC(C(=O)NC(CC)C(=O)O)c3ccc(O)cc3)cc2S(=O)(=O)N1"
+      radius: 2
+      nBits: 2048
+      clip_to_unit_interval: true
+      n_jobs: -1

@@ -1,0 +1,24 @@
+# Illustrative decorated target (toluene); replace with the molecule of interest.
+invalid_penalty: -1.0
+aggregation: arithmetic
+metrics:
+  - category: similarity
+    name: staged_adaptive_similarity
+    weight: 1.0
+    mode: max
+    modifier: null
+    kwargs:
+      target_smiles: "Cc1ccccc1"
+      tau_low: 0.3
+      tau_high: 0.7
+      gate_scale: 0.12
+      w_stage2_tanimoto: 0.5
+      w_stage2_scaffold: 0.5
+      w_stage3_tanimoto: 0.1
+      w_stage3_scaffold: 0.45
+      w_stage3_sub_dissim: 0.45
+      radius: 2
+      nBits: 2048
+      use_generic_scaffold_query: false
+      clip_output: true
+      n_jobs: 1

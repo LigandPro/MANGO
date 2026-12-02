@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=75,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mango-molecular-generator"
+version = "0.1.0"
+description = "Modular Autoregressive NanoGPT for molecular Generation and Optimization"
+requires-python = ">=3.11,<3.13"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Pavel E. Gurevich", email = "p.gurevich@ligandpro.ru" },
+    { name = "Daniil D. Kholmanskikh" },
+    { name = "Mark Yu. Schneider" },
+    { name = "Darya A. Ryabchenko" },
+    { name = "Kseniia A. Fedisheva" },
+    { name = "Shamil D. Kadyrov" },
+    { name = "Ivan V. Oseledets" },
+    { name = "Sergey A. Nikolenko" },
+    { name = "Marina A. Pak" },
+]
+keywords = [
+    "molecular-generation",
+    "drug-design",
+    "cheminformatics",
+    "transformer",
+    "reinforcement-learning",
+    "smiles",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "atominsmiles==1.0.2",
+    "deepsmiles>=1.0.1",
+    "joblib>=1.3",
+    "numpy>=1.26",
+    "omegaconf>=2.3,<2.4",
+    "optuna>=4.5,<5",
+    "pandas>=2",
+    "pytorch-lightning>=2.5.5,<2.7",
+    "rdkit>=2025.3",
+    "safe-mol==0.1.14",
+    "selfies>=2.2,<3",
+    "setuptools>=75,<81",
+    "tensorboard>=2.20",
+    "tokenizers>=0.21,<0.23",
+    "torch>=2.8,<2.11",
+    "tqdm>=4.67",
+    "transformers>=4.56,<5",
+]
+
+[project.urls]
+Homepage = "https://ligandpro.ru/en"
+Repository = "https://github.com/LigandPro/MANGO"
+Issues = "https://github.com/LigandPro/MANGO/issues"
+
+[project.scripts]
+mango-tokenizer = "mango.tokenizer_cli:main"
+mango-pretrain = "mango.train.train_modded_gpt:main"
+mango-sample = "mango.sample_cli:main"
+mango-rl = "mango.rl_cli:main"
+mango-hpo = "mango.hpo.search:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest>=8"]

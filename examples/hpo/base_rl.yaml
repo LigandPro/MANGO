@@ -1,0 +1,62 @@
+# Similarity + SmilesRepetitionMemory + experience replay, higher sigma.
+
+model:
+  prior_ckpt: "artifacts/prior.ckpt"
+  agent_ckpt: "artifacts/prior.ckpt"
+  prior_device: null
+
+tokenizer:
+  tokenizer_path: "artifacts/tokenizer"
+
+rl:
+  sigma: 90.0
+  training_temperature: 1.0
+  batch_size: 128
+  max_length: 100
+  learning_rate: 0.0005
+  n_steps: 4000
+  kl_coef: 0.5
+  entropy_coef: 0.01
+  optimizer: "Adam"
+  adaptive_temperature:
+    enabled: false
+    monitor: "train/mean_score"
+    plateau_window: 500
+    min_delta: 0.001
+    require_non_decreasing: true
+    decline_delta: 0.001
+    low_reward_threshold: 0.45
+    scale: 1.15
+    cooldown_steps: 200
+    max_temperature: 1.8
+    max_increases: 8
+    warmup_steps: 500
+
+reward:
+  reward_config: "examples/hpo/reward_lenacapavir.yaml"
+
+diversity:
+  use_experience_replay: true
+  replay_capacity: 1000
+  replay_threshold: 0.8
+  replay_sample_every_n_steps: 10
+  replay_sample_size: 16
+  replay_sampling_strategy: "weighted"
+
+  use_scaffold_memory: false
+  scaffold_capacity: 500
+  scaffold_penalty_strength: 0.5
+  scaffold_penalty_threshold: 5
+
+  use_smiles_repetition_memory: true
+  smiles_repetition_capacity: 10000
+  smiles_repetition_weight: 0.1
+
+training:
+  output_dir: "outputs/hpo/agents"
+  log_dir: "outputs/hpo/logs"
+  experiment_name: "hpo_base"
+  accelerator: "gpu"
+  devices: 1
+
+seed: 21

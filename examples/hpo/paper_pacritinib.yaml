@@ -1,0 +1,156 @@
+# Paper HPO configuration.
+# Protocol is identical across the four targets; only study_name,
+# experiment.reward_template, and reward.reward_config differ.
+experiment:
+  base_config: examples/hpo/base_rl.yaml
+  reward_template: examples/hpo/reward_pacritinib.yaml
+  derived_reward_parameters:
+    - name: stage3_weights
+      type: stage3_weight_split
+      mass_parameter: stage3_scaffold_decoration_mass
+      scaffold_fraction_parameter: stage3_scaffold_fraction
+      target_paths:
+        tanimoto: metrics[0].kwargs.w_stage3_tanimoto
+        scaffold: metrics[0].kwargs.w_stage3_scaffold
+        sub_dissim: metrics[0].kwargs.w_stage3_sub_dissim
+  base_overrides:
+    - model.prior_ckpt=artifacts/prior.ckpt
+    - model.agent_ckpt=artifacts/prior.ckpt
+    - tokenizer.tokenizer_path=artifacts/tokenizer
+    - reward.reward_config=examples/hpo/reward_pacritinib.yaml
+    - rl.n_steps=2500
+    - rl.batch_size=128
+    - rl.training_temperature=1.0
+    - diversity.use_experience_replay=true
+    - diversity.use_scaffold_memory=false
+    - diversity.use_smiles_repetition_memory=true
+    - diversity.smiles_repetition_capacity=10000
+    - training.log_every_n_steps=10
+    - training.save_checkpoint=false
+    - training.save_final_checkpoint=false
+
+objective:
+  aggregation: single
+  seed_aggregation: median
+  metrics:
+    - name: metrics/stage3_scaffold_decoration_meta_raw
+      direction: maximize
+      value_mode: auc
+      weight: 1.0
+  report_metrics:
+    - train/mean_score
+    - train/max_score
+    - train/validity
+    - train/diversity
+    - train/entropy
+    - train/kl_divergence
+    - metrics/staged_adaptive_similarity_raw
+    - metrics/scaffold_similarity_raw
+    - metrics/tanimoto_similarity_raw
+
+search:
+  study_name: paper_hpo_pacritinib
+  n_trials: 30
+  target_complete_trials: 30
+  max_trial_attempts: 60
+  timeout: null
+  seed: 42
+  sampler:
+    name: tpe
+  pruner:
+    name: none
+
+execution:
+  python_module: mango.rl_cli
+  parallel_trials: 1
+  parallel_seeds: 3
+  seeds: [21, 22, 23]
+  fail_on_missing_metric: true
+  if_exists: fail
+
+artifacts:
+  output_root: outputs/hpo
+  save_trials_csv: true
+  save_best_params_yaml: true
+  save_study_summary_json: true
+
+parameters:
+  - name: rl.sigma
+    target: rl
+    type: float
+    low: 120.0
+    high: 1800.0
+    log: true
+  - name: rl.learning_rate
+    target: rl
+    type: float
+    low: 7.0e-4
+    high: 2.2e-3
+    log: true
+  - name: tau_low
+    target: reward
+    config_path: metrics[0].kwargs.tau_low
+    type: float
+    low: 0.15
+    high: 0.30
+  - name: tau_high
+    target: reward
+    config_path: metrics[0].kwargs.tau_high
+    type: float
+    low: 0.70
+    high: 0.84
+  - name: gate_scale
+    target: reward
+    config_path: metrics[0].kwargs.gate_scale
+    type: float
+    low: 0.040
+    high: 0.16
+    log: true
+  - name: stage3_scaffold_decoration_mass
+    target: derived_reward
+    type: float
+    low: 0.72
+    high: 0.90
+  - name: stage3_scaffold_fraction
+    target: derived_reward
+    type: float
+    low: 0.60
+    high: 0.95
+  - name: diversity.replay_capacity
+    target: rl
+    type: categorical
+    choices: [1000, 3000, 6000]
+  - name: diversity.replay_threshold
+    target: rl
+    type: float
+    low: 0.82
+    high: 0.94
+  - name: diversity.replay_sample_every_n_steps
+    target: rl
+    type: categorical
+    choices: [1, 2]
+  - name: diversity.replay_sample_size
+    target: rl
+    type: categorical
+    choices: [16, 32, 64]
+  - name: diversity.replay_sampling_strategy
+    target: rl
+    type: categorical
+    choices: ["weighted", "uniform"]
+  - name: rl.kl_coef
+    target: rl
+    type: float
+    low: 0.55
+    high: 1.35
+  - name: rl.entropy_coef
+    target: rl
+    type: float
+    low: 5.0e-4
+    high: 0.010
+    log: true
+  - name: diversity.smiles_repetition_weight
+    target: rl
+    type: float
+    low: 0.05
+    high: 0.15
+    log: true

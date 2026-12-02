@@ -1,0 +1,26 @@
+model:
+  prior_ckpt: artifacts/prior.ckpt
+  agent_ckpt: artifacts/prior.ckpt
+tokenizer:
+  tokenizer_path: artifacts/tokenizer
+rl:
+  sigma: 60.0
+  batch_size: 64
+  max_length: 64
+  n_steps: 1000
+  learning_rate: 0.0005
+training:
+  output_dir: outputs/rl-scaffold
+  log_dir: outputs/rl-scaffold/logs
+  experiment_name: smoke
+  accelerator: cpu
+  devices: 1
+  precision: "32-true"
+  log_every_n_steps: 1
+  checkpoint_every_n_steps: 1
+seed: 21
+reward:
+  reward_config: examples/rl/reward_scaffold.yaml
+diversity:
+  use_experience_replay: true
+  use_scaffold_memory: false

@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+title: "MANGO: Modular Autoregressive NanoGPT for molecular Generation and Optimization"
+message: "If you use this software or the MANGO framework in your research, please cite the accompanying manuscript."
+type: software
+authors:
+  - given-names: "Pavel E."
+    family-names: "Gurevich"
+    email: "p.gurevich@ligandpro.ru"
+  - given-names: "Daniil D."
+    family-names: "Kholmanskikh"
+  - given-names: "Mark Yu."
+    family-names: "Schneider"
+  - given-names: "Darya A."
+    family-names: "Ryabchenko"
+  - given-names: "Kseniia A."
+    family-names: "Fedisheva"
+  - given-names: "Shamil D."
+    family-names: "Kadyrov"
+  - given-names: "Ivan V."
+    family-names: "Oseledets"
+  - given-names: "Sergey A."
+    family-names: "Nikolenko"
+  - given-names: "Marina A."
+    family-names: "Pak"
+repository-code: "https://github.com/LigandPro/MANGO"
+url: "https://ligandpro.ru/en"
+license: MIT
+keywords:
+  - molecular generation
+  - transformer neural networks
+  - molecular language models
+  - de novo drug design
+  - reinforcement learning
+preferred-citation:
+  type: article
+  title: "MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization"
+  authors:
+    - given-names: "Pavel E."
+      family-names: "Gurevich"
+      email: "p.gurevich@ligandpro.ru"
+    - given-names: "Daniil D."
+      family-names: "Kholmanskikh"
+    - given-names: "Mark Yu."
+      family-names: "Schneider"
+    - given-names: "Darya A."
+      family-names: "Ryabchenko"
+    - given-names: "Kseniia A."
+      family-names: "Fedisheva"
+    - given-names: "Shamil D."
+      family-names: "Kadyrov"
+    - given-names: "Ivan V."
+      family-names: "Oseledets"
+    - given-names: "Sergey A."
+      family-names: "Nikolenko"
+    - given-names: "Marina A."
+      family-names: "Pak"
+  year: 2026
+  url: "https://github.com/LigandPro/MANGO"
+  notes: "Manuscript in preparation."

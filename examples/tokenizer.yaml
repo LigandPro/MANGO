@@ -1,0 +1,10 @@
+paths:
+  input: data/train.smi
+  output: artifacts/tokenizer
+tokenizer:
+  representation: smiles
+  tokenization: atomwise
+  source_format: smiles
+  convert_to_representation: false
+training:
+  n_jobs: 1
