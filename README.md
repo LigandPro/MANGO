@@ -4,12 +4,12 @@
 
 **M**odular **A**utoregressive **N**ano**G**PT for molecular Generation and **O**ptimization
 
-[![Python 3.11вЂ“3.12](https://img.shields.io/badge/python-3.11%E2%80%933.12-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![Python 3.11–3.12](https://img.shields.io/badge/python-3.11%E2%80%933.12-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8%E2%80%932.10-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![LigandPro](https://img.shields.io/badge/LigandPro-ligandpro.ru%2Fen-0A66C2?style=flat-square)](https://ligandpro.ru/en)
 
-[Install](#install) В· [Quickstart](#train-a-prior-or-sample-from-existing-weights) В· [Guides](#cli-commands-and-guides) В· [Weights & Data](#model-weights-and-data) В· [Citation](#citation)
+[Install](#install) · [Quickstart](#train-a-prior-or-sample-from-existing-weights) · [Guides](#cli-commands-and-guides) · [Weights & Data](#model-weights-and-data) · [Citation](#citation)
 
 </div>
 
@@ -46,7 +46,7 @@ From the repository root on Linux, install the locked environment with [`uv`](ht
 uv sync
 ```
 
-The project selects Python 3.11 (`.python-version`) and supports Python 3.11вЂ“3.12.
+The project selects Python 3.11 (`.python-version`) and supports Python 3.11–3.12.
 
 ## Train a prior or sample from existing weights
 
@@ -116,7 +116,7 @@ uv run mango-rl --config "$WINNING_CONFIG" --overrides   training.output_dir=out
 ### Paper configurations
 
 - **Prior pretraining:** Seed-42 YAMLs for GuacaMol (15 conditions), MOSES, and CuMAr (2M, 10M, 50M) are under [`examples/pretrain/paper_runs/`](examples/pretrain/paper_runs/) (see [Prior pretraining](docs/pretraining.md#paper-pretraining-configurations)).
-- **Scaffold-decoration HPO:** [`examples/hpo/paper_*.yaml`](examples/hpo/) configure the four target-specific Optuna searches (lenacapavir, lorlatinib, odevixibat, and pacritinib) using the GuacaMol atomwise SMILES prior trained with 75% augmentation (seed 42). Each targets 30 completed trials ranked by median unnormalized AUC across selection seeds 21вЂ“23; the paper evaluated selected settings separately on seeds 42вЂ“44.
+- **Scaffold-decoration HPO:** [`examples/hpo/paper_*.yaml`](examples/hpo/) configure the four target-specific Optuna searches (lenacapavir, lorlatinib, odevixibat, and pacritinib) using the GuacaMol atomwise SMILES prior trained with 75% augmentation (seed 42). Each targets 30 completed trials ranked by median unnormalized AUC across selection seeds 21–23; the paper evaluated selected settings separately on seeds 42–44.
 
 ## Model weights and data
 
