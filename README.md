@@ -115,12 +115,12 @@ uv run mango-rl --config "$WINNING_CONFIG" --overrides   training.output_dir=out
 
 ### Paper configurations
 
-- **Prior pretraining:** Seed-42 YAMLs for GuacaMol (15 conditions), MOSES, and CuMAr (2M, 10M, 50M) are under [`examples/pretrain/paper_runs/`](examples/pretrain/paper_runs/) (see [Prior pretraining](docs/pretraining.md#paper-pretraining-configurations)).
+- **Prior pretraining:** Seed-42 YAMLs for GuacaMol (15 conditions), MOSES, and [CuMAr](https://github.com/LigandPro/CuMAr) (2M, 10M, 50M) are under [`examples/pretrain/paper_runs/`](examples/pretrain/paper_runs/) (see [Prior pretraining](docs/pretraining.md#paper-pretraining-configurations)).
 - **Scaffold-decoration HPO:** [`examples/hpo/paper_*.yaml`](examples/hpo/) configure the four target-specific Optuna searches (lenacapavir, lorlatinib, odevixibat, and pacritinib) using the GuacaMol atomwise SMILES prior trained with 75% augmentation (seed 42). Each targets 30 completed trials ranked by median unnormalized AUC across selection seeds 21–23; the paper evaluated selected settings separately on seeds 42–44.
 
 ## Model weights and data
 
-MANGO model weights and CuMAr data may be provided upon direct request to [p.gurevich@ligandpro.ru](mailto:p.gurevich@ligandpro.ru). For model weights, please specify the desired representation and tokenizer so the matching tokenizer files can be provided.
+MANGO model weights and [CuMAr](https://github.com/LigandPro/CuMAr) data may be provided upon direct request to [p.gurevich@ligandpro.ru](mailto:p.gurevich@ligandpro.ru). For model weights, please specify the desired representation and tokenizer so the matching tokenizer files can be provided.
 
 ## Citation
 
@@ -139,4 +139,5 @@ If you use MANGO in your research, please cite the accompanying manuscript (also
 ## License and links
 
 - Released under the [MIT License](LICENSE). Third-party license notices are listed in [NOTICE](NOTICE).
+- Companion dataset curation pipeline: [LigandPro/CuMAr](https://github.com/LigandPro/CuMAr).
 - Developed at [LigandPro](https://ligandpro.ru/en).
