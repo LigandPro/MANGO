@@ -2,26 +2,54 @@ cff-version: 1.2.0
 title: "MANGO: Modular Autoregressive NanoGPT for molecular Generation and Optimization"
 message: "If you use this software or the MANGO framework in your research, please cite the accompanying manuscript."
 type: software
+version: "1.0.0"
+date-released: 2026-12-08
+abstract: >-
+  MANGO (Modular Autoregressive NanoGPT for molecular Generation and Optimization)
+  is an end-to-end modular decoder-only transformer framework for molecular sequence
+  tokenization (SMILES, SELFIES, DeepSMILES, SAFE, and Atom-in-SMILES with atomwise
+  and BPE segmentation), autoregressive prior pretraining with on-the-fly SMILES
+  augmentation, unconditional sampling, REINVENT-style reinforcement learning with
+  scaffold-preserving rewards and curriculum scheduling, and Optuna hyperparameter
+  optimization.
 authors:
   - given-names: "Pavel E."
     family-names: "Gurevich"
     email: "p.gurevich@ligandpro.ru"
+    orcid: "https://orcid.org/0009-0001-2810-8123"
+    affiliation: "Applied AI Institute; Ligand Pro LLC; Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
   - given-names: "Daniil D."
     family-names: "Kholmanskikh"
+    orcid: "https://orcid.org/0009-0002-6910-9007"
+    affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University"
   - given-names: "Mark Yu."
     family-names: "Schneider"
-  - given-names: "Darya A."
+    orcid: "https://orcid.org/0009-0006-6701-0555"
+    affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University; Group of Theoretical Chemistry, Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
+  - given-names: "Daria A."
     family-names: "Ryabchenko"
+    orcid: "https://orcid.org/0009-0000-3304-418X"
+    affiliation: "Applied AI Institute; Ligand Pro LLC"
   - given-names: "Kseniia A."
     family-names: "Fedisheva"
+    orcid: "https://orcid.org/0009-0002-1164-5253"
+    affiliation: "Ligand Pro LLC"
   - given-names: "Shamil D."
     family-names: "Kadyrov"
+    orcid: "https://orcid.org/0009-0009-9455-6125"
+    affiliation: "Ligand Pro LLC"
   - given-names: "Ivan V."
     family-names: "Oseledets"
-  - given-names: "Sergey A."
+    orcid: "https://orcid.org/0000-0003-2071-2163"
+    affiliation: "AXXX; Lomonosov Moscow State University"
+  - given-names: "Sergei A."
     family-names: "Nikolenko"
+    orcid: "https://orcid.org/0000-0003-1150-9390"
+    affiliation: "Ligand Pro LLC"
   - given-names: "Marina A."
     family-names: "Pak"
+    orcid: "https://orcid.org/0000-0003-1075-6509"
+    affiliation: "Ligand Pro LLC"
 repository-code: "https://github.com/LigandPro/MANGO"
 url: "https://ligandpro.ru/en"
 license: MIT
@@ -31,6 +59,8 @@ keywords:
   - molecular language models
   - de novo drug design
   - reinforcement learning
+  - cheminformatics
+  - smiles
 preferred-citation:
   type: article
   title: "MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization"
@@ -38,22 +68,40 @@ preferred-citation:
     - given-names: "Pavel E."
       family-names: "Gurevich"
       email: "p.gurevich@ligandpro.ru"
+      orcid: "https://orcid.org/0009-0001-2810-8123"
+      affiliation: "Applied AI Institute; Ligand Pro LLC; Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
     - given-names: "Daniil D."
       family-names: "Kholmanskikh"
+      orcid: "https://orcid.org/0009-0002-6910-9007"
+      affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University"
     - given-names: "Mark Yu."
       family-names: "Schneider"
-    - given-names: "Darya A."
+      orcid: "https://orcid.org/0009-0006-6701-0555"
+      affiliation: "Ligand Pro LLC; Chemistry Department, Lomonosov Moscow State University; Group of Theoretical Chemistry, Zelinsky Institute of Organic Chemistry, Russian Academy of Sciences"
+    - given-names: "Daria A."
       family-names: "Ryabchenko"
+      orcid: "https://orcid.org/0009-0000-3304-418X"
+      affiliation: "Applied AI Institute; Ligand Pro LLC"
     - given-names: "Kseniia A."
       family-names: "Fedisheva"
+      orcid: "https://orcid.org/0009-0002-1164-5253"
+      affiliation: "Ligand Pro LLC"
     - given-names: "Shamil D."
       family-names: "Kadyrov"
+      orcid: "https://orcid.org/0009-0009-9455-6125"
+      affiliation: "Ligand Pro LLC"
     - given-names: "Ivan V."
       family-names: "Oseledets"
-    - given-names: "Sergey A."
+      orcid: "https://orcid.org/0000-0003-2071-2163"
+      affiliation: "AXXX; Lomonosov Moscow State University"
+    - given-names: "Sergei A."
       family-names: "Nikolenko"
+      orcid: "https://orcid.org/0000-0003-1150-9390"
+      affiliation: "Ligand Pro LLC"
     - given-names: "Marina A."
       family-names: "Pak"
+      orcid: "https://orcid.org/0000-0003-1075-6509"
+      affiliation: "Ligand Pro LLC"
   year: 2026
   url: "https://github.com/LigandPro/MANGO"
   notes: "Manuscript in preparation."

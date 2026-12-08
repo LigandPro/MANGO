@@ -67,7 +67,13 @@ For CPU-only execution, pass `training.accelerator=cpu training.devices=1 traini
 Place an existing prior checkpoint at `artifacts/prior.ckpt` and its matching tokenizer directory at `artifacts/tokenizer/`, or pass explicit paths. Sampling works identically for pretrained priors and RL agent checkpoints exported by `mango-rl`:
 
 ```bash
-uv run mango-sample   --checkpoint artifacts/prior.ckpt   --tokenizer artifacts/tokenizer   --num-mols 100   --batch-size 16   --seed 42   --output outputs/samples.smi
+uv run mango-sample \
+  --checkpoint artifacts/prior.ckpt \
+  --tokenizer artifacts/tokenizer \
+  --num-mols 100 \
+  --batch-size 16 \
+  --seed 42 \
+  --output outputs/samples.smi
 ```
 
 Each output line corresponds to one draw. Duplicates are retained and failed representation conversions can produce empty lines. Set `--device cpu` or `--device cuda` to select the target device.
@@ -91,13 +97,18 @@ The [basic example](examples/rl/basic.yaml) initializes an agent and frozen prio
 ```bash
 uv run mango-rl --config examples/rl/basic.yaml
 uv run mango-rl --config examples/rl/curriculum.yaml
-uv run mango-sample   --checkpoint outputs/rl-smoke/final_agent.ckpt   --tokenizer artifacts/tokenizer   --num-mols 100   --output outputs/agent.smi
+uv run mango-sample \
+  --checkpoint outputs/rl-smoke/final_agent.ckpt \
+  --tokenizer artifacts/tokenizer \
+  --num-mols 100 \
+  --output outputs/agent.smi
 ```
 
 Training metrics are written under `training.log_dir`. To run the standalone scaffold example on CUDA:
 
 ```bash
-uv run mango-rl --config examples/rl/scaffold.yaml   --overrides training.accelerator=gpu training.precision=32-true
+uv run mango-rl --config examples/rl/scaffold.yaml \
+  --overrides training.accelerator=gpu training.precision=32-true
 ```
 
 ## Tune RL with Optuna
@@ -110,7 +121,10 @@ uv run mango-hpo --search-config examples/hpo/quickstart.yaml --n-trials 2 --if-
 The second command resumes the SQLite study under `outputs/hpo/quickstart/` to reach two trials and writes trial scores, best parameters, and resolved configurations. To train the selected agent, set `WINNING_CONFIG` to the printed path and run `mango-rl` with a fresh output directory:
 
 ```bash
-uv run mango-rl --config "$WINNING_CONFIG" --overrides   training.output_dir=outputs/selected-agent   training.log_dir=outputs/selected-agent/logs   training.save_final_checkpoint=true
+uv run mango-rl --config "$WINNING_CONFIG" --overrides \
+  training.output_dir=outputs/selected-agent \
+  training.log_dir=outputs/selected-agent/logs \
+  training.save_final_checkpoint=true
 ```
 
 ### Paper configurations
@@ -129,7 +143,7 @@ If you use MANGO in your research, please cite the accompanying manuscript (also
 ```bibtex
 @misc{gurevich2026mango,
   title  = {MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization},
-  author = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Darya A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergey A. and Pak, Marina A.},
+  author = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Daria A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergei A. and Pak, Marina A.},
   year   = {2026},
   url    = {https://github.com/LigandPro/MANGO},
   note   = {Manuscript in preparation}
