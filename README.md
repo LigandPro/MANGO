@@ -7,6 +7,7 @@
 [![Python 3.11–3.12](https://img.shields.io/badge/python-3.11%E2%80%933.12-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8%E2%80%932.10-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Preprint: ChemRxiv](https://img.shields.io/badge/preprint-ChemRxiv-B31B1B?style=flat-square)](https://doi.org/10.26434/chemrxiv.15013432/v1)
 [![LigandPro](https://img.shields.io/badge/LigandPro-ligandpro.ru%2Fen-0A66C2?style=flat-square)](https://ligandpro.ru/en)
 
 [Install](#install) · [Quickstart](#train-a-prior-or-sample-from-existing-weights) · [Guides](#cli-commands-and-guides) · [Weights & Data](#model-weights-and-data) · [Citation](#citation)
@@ -141,12 +142,13 @@ MANGO model weights and [CuMAr](https://github.com/LigandPro/CuMAr) data may be 
 If you use MANGO in your research, please cite the accompanying manuscript (also available via GitHub's **Cite this repository** button from [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
-@misc{gurevich2026mango,
-  title  = {MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization},
-  author = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Daria A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergei A. and Pak, Marina A.},
-  year   = {2026},
-  url    = {https://github.com/LigandPro/MANGO},
-  note   = {Manuscript in preparation}
+@article{gurevich2026mango,
+  title   = {MANGO: A Modular Autoregressive Transformer for Molecular Generation and Optimization},
+  author  = {Gurevich, Pavel E. and Kholmanskikh, Daniil D. and Schneider, Mark Yu. and Ryabchenko, Daria A. and Fedisheva, Kseniia A. and Kadyrov, Shamil D. and Oseledets, Ivan V. and Nikolenko, Sergei A. and Pak, Marina A.},
+  journal = {ChemRxiv},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15013432/v1},
+  url     = {https://doi.org/10.26434/chemrxiv.15013432/v1}
 }
 ```
 
@@ -154,4 +156,5 @@ If you use MANGO in your research, please cite the accompanying manuscript (also
 
 - Released under the [MIT License](LICENSE). Third-party license notices are listed in [NOTICE](NOTICE).
 - Companion dataset curation pipeline: [LigandPro/CuMAr](https://github.com/LigandPro/CuMAr).
+- Companion benchmark suite: [LigandPro/MANGO-benchmark](https://github.com/LigandPro/MANGO-benchmark).
 - Developed at [LigandPro](https://ligandpro.ru/en).
