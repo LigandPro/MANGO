@@ -8,6 +8,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8%E2%80%932.10-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Preprint: ChemRxiv](https://img.shields.io/badge/preprint-ChemRxiv-B31B1B?style=flat-square)](https://doi.org/10.26434/chemrxiv.15013432/v1)
+[![Weights: Zenodo](https://img.shields.io/badge/weights-Zenodo-024DAD?style=flat-square)](https://doi.org/10.5281/zenodo.25414407)
 [![LigandPro](https://img.shields.io/badge/LigandPro-ligandpro.ru%2Fen-0A66C2?style=flat-square)](https://ligandpro.ru/en)
 
 [Install](#install) · [Quickstart](#train-a-prior-or-sample-from-existing-weights) · [Guides](#cli-commands-and-guides) · [Weights & Data](#model-weights-and-data) · [Citation](#citation)
@@ -135,7 +136,9 @@ uv run mango-rl --config "$WINNING_CONFIG" --overrides \
 
 ## Model weights and data
 
-MANGO model weights and [CuMAr](https://github.com/LigandPro/CuMAr) data may be provided upon direct request to [p.gurevich@ligandpro.ru](mailto:p.gurevich@ligandpro.ru). For model weights, please specify the desired representation and tokenizer so the matching tokenizer files can be provided.
+Open-benchmark pretrained MANGO priors (15 GuacaMol seed-42 priors and 3 MOSES priors, weights-only) and all 10 matching ChEMBL 33 tokenizers are publicly available on Zenodo at [https://doi.org/10.5281/zenodo.25414407](https://doi.org/10.5281/zenodo.25414407) (CC BY-SA 4.0).
+
+Curated [CuMAr](https://github.com/LigandPro/CuMAr) datasets and CuMAr-trained priors (2M, 10M, and 50M) are excluded from the public Zenodo release due to ChemDiv licensing restrictions and may be provided upon direct request to [p.gurevich@ligandpro.ru](mailto:p.gurevich@ligandpro.ru), subject to the licensing and redistribution terms of the underlying sources.
 
 ## Citation
 
